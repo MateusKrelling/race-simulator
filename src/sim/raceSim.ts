@@ -14,10 +14,10 @@ import type {
 import { sn } from '../utils/format';
 import { clamp, isInSector, lerp, pick, R, rnd, sampleTrack, wrapU } from '../utils/math';
 
-// Base sim rate: 0.00625 laps per 0.1s tick = 1 lap every 16s at 1x (matches Top-Down ~400 u/s!).
+// Base sim rate: 0.00385 laps per 0.1s tick (~26s real-time lap at 1x, matching comfortable Top-Down ~245-275 u/s!).
 // Note: Gap display uses * 80s (realistic F1 lap time equivalent ~80s).
-const BASE_V = 0.00625;
-const WEAR_SCALE = 3.2; // Keeps original per-lap wear balance identical to 0.02 base velocity
+const BASE_V = 0.00385;
+const WEAR_SCALE = 5.2; // Keeps per-lap wear balance identical to original sim
 
 export interface RaceCallbacks {
   onFinish: () => void;
@@ -171,6 +171,7 @@ export function createRaceState(G: CareerState, W: WeekendState, startCompound: 
       rpm: 0.3,
       lateralOffset: 0,
       lastSplineIdx: 0,
+      awaitingInput: true,
     },
     cr,
     mate,

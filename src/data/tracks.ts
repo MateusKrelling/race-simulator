@@ -265,7 +265,7 @@ export function buildWorldTrack(seed: number, name: string): WorldTrack {
   }
 
   // Pit lane runs parallel to main straight near u in [0.92..1.0..0.06]
-  const trackWidth = seed === 4 ? 50 : 62; // Monaco is tighter!
+  const trackWidth = seed === 4 ? 64 : 78; // Monaco is tighter!
   const pitLanePoints: [number, number][] = [];
   for (let k = -45; k <= 35; k += 2) {
     const idx = ((k % N) + N) % N;

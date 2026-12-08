@@ -184,6 +184,7 @@ export interface CarPhysicsState {
   rpm: number; // 0..1
   lateralOffset: number; // signed distance from track centerline
   lastSplineIdx: number;
+  awaitingInput: boolean; // auto-follows track until player presses WASD/Arrows
 }
 
 export interface RaceCar {

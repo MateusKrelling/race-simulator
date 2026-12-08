@@ -196,16 +196,16 @@ function renderTopDownDrivingView(
   const phys = S.phys;
   const pl = S.pl;
 
-  // Smooth camera with velocity look-ahead
-  const lookAhead = clamp(phys.speed * 0.24, 0, 95);
+  // Smooth camera with velocity look-ahead for clear corner anticipation
+  const lookAhead = clamp(phys.speed * 0.34, 0, 105);
   const targetCamX = phys.x + Math.cos(phys.angle) * lookAhead;
   const targetCamY = phys.y + Math.sin(phys.angle) * lookAhead;
   const camLerp = clamp(dt * 8.5, 0, 1);
   S.camX = lerp(S.camX, targetCamX, camLerp);
   S.camY = lerp(S.camY, targetCamY, camLerp);
 
-  // Subtle dynamic zoom out at high speed for better corner anticipation
-  const targetZoom = clamp(1.75 - (phys.speed / 500) * 0.35, 1.32, 1.75);
+  // Wide, readable Top-Down zoom so upcoming corners are always clearly visible
+  const targetZoom = clamp(1.3 - (phys.speed / 320) * 0.28, 1.02, 1.3);
   S.camZoom = lerp(S.camZoom, targetZoom, clamp(dt * 4, 0, 1));
 
   // 1. Grass background (#2d5a27)
@@ -427,7 +427,7 @@ function drawDrivingTelemetry(
   pl: RaceCar,
 ): void {
   const phys = S.phys;
-  const kmh = Math.round(phys.speed * 0.72);
+  const kmh = Math.round(phys.speed * 1.2);
   const gearLabel = phys.gear === 0 ? 'R' : String(phys.gear);
   const comp = COMP[pl.cp];
 
@@ -537,7 +537,11 @@ function drawTopBanner(ctx: CanvasRenderingContext2D, W: number, S: RaceState): 
   let bg = '';
   let fg = '#111';
 
-  if (S.scMode === 'sc') {
+  if (S.mode === 'driving' && S.phys.awaitingInput) {
+    label = 'PILOTO AUTOMÁTICO ATIVO — PRESSIONE W / A / S / D PARA ASSUMIR O VOLANTE';
+    bg = '#38d1b4';
+    fg = '#0b1117';
+  } else if (S.scMode === 'sc') {
     label = 'SAFETY CAR NA PISTA — RITMO REDUZIDO';
     bg = '#facc15';
   } else if (S.scMode === 'vsc') {
